@@ -1,4 +1,4 @@
-import { Property } from '@/lib/mock-data';
+import { Property } from '@/lib/supabase/types';
 
 export default function FeaturedCard({ property }: { property: Property }) {
   return (
@@ -27,7 +27,7 @@ export default function FeaturedCard({ property }: { property: Property }) {
               <span className="material-icons text-sm">place</span> {property.location}
             </p>
           </div>
-          <span className="text-xl font-semibold text-mosque">{property.price}</span>
+          <span className="text-xl font-semibold text-mosque">{property.priceLabel}</span>
         </div>
         <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5">
           <div className="flex items-center gap-2 text-nordic-muted text-sm">

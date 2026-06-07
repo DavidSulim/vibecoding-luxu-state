@@ -1,13 +1,34 @@
 import Navbar from '@/components/layout/Navbar';
 import FeaturedCard from '@/components/ui/FeaturedCard';
 import PropertyCard from '@/components/ui/PropertyCard';
-import { featuredProperties, newProperties } from '@/lib/mock-data';
+import Pagination from '@/components/ui/Pagination';
+import { getFeaturedProperties, getNewProperties, PAGE_SIZE } from '@/lib/supabase/queries';
 
-export default function Home() {
+// Esta página es un React Server Component (RSC).
+// Next.js lee `searchParams` en el servidor, llama a Supabase con .range()
+// y renderiza el HTML completo sin JavaScript del cliente para la paginación.
+
+interface HomePageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function Home({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const currentPage = Math.max(1, Number(params?.page ?? 1));
+
+  // Ambas queries se ejecutan en paralelo en el servidor
+  const [featuredProperties, { properties: newProperties, total }] = await Promise.all([
+    getFeaturedProperties(),
+    getNewProperties(currentPage, PAGE_SIZE),
+  ]);
+
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+
   return (
     <>
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        {/* Hero + Search */}
         <section className="py-12 md:py-16">
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
@@ -20,9 +41,9 @@ export default function Home() {
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <span className="material-icons text-nordic-muted text-2xl group-focus-within:text-mosque transition-colors">search</span>
               </div>
-              <input 
-                className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg" 
-                placeholder="Search by city, neighborhood, or address..." 
+              <input
+                className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg"
+                placeholder="Search by city, neighborhood, or address..."
                 type="text"
               />
               <button className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
@@ -52,7 +73,8 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
+
+        {/* Featured Collections */}
         <section className="mb-16">
           <div className="flex items-end justify-between mb-8">
             <div>
@@ -70,11 +92,14 @@ export default function Home() {
           </div>
         </section>
 
+        {/* New in Market con paginación */}
         <section>
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="text-2xl font-light text-nordic-dark">New in Market</h2>
-              <p className="text-nordic-muted mt-1 text-sm">Fresh opportunities added this week.</p>
+              <p className="text-nordic-muted mt-1 text-sm">
+                Fresh opportunities — {total} properties available.
+              </p>
             </div>
             <div className="hidden md:flex bg-white p-1 rounded-lg">
               <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">All</button>
@@ -82,22 +107,15 @@ export default function Home() {
               <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Rent</button>
             </div>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {newProperties.map((property, index) => {
-              let hiddenClass = '';
-              if (index === 4) hiddenClass = 'hidden xl:flex';
-              if (index === 5) hiddenClass = 'hidden lg:flex';
-              
-              return (
-                <PropertyCard key={property.id} property={property} hiddenClass={hiddenClass} />
-              );
-            })}
+            {newProperties.map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))}
           </div>
-          <div className="mt-12 text-center">
-            <button className="px-8 py-3 bg-white border border-nordic-dark/10 hover:border-mosque hover:text-mosque text-nordic-dark font-medium rounded-lg transition-all hover:shadow-md">
-              Load more properties
-            </button>
-          </div>
+
+          {/* Paginación server-side — renderizada en el servidor, navegación via URL */}
+          <Pagination currentPage={currentPage} totalPages={totalPages} />
         </section>
       </main>
     </>
