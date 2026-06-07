@@ -53,3 +53,22 @@ export async function getNewProperties(
     total: count ?? 0,
   };
 }
+
+/**
+ * Retorna una propiedad por su slug.
+ * Útil para la página de detalles de propiedad.
+ */
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+
+  if (error) {
+    console.error('[getPropertyBySlug]', error.message);
+    return null;
+  }
+
+  return data ? mapProperty(data) : null;
+}
