@@ -17,9 +17,19 @@ export default async function Home({ searchParams }: HomePageProps) {
   const params = await searchParams;
   const currentPage = Math.max(1, Number(params?.page ?? 1));
 
+  const hasFiltersActive = !!(
+    params?.q ||
+    params?.type ||
+    params?.min_price ||
+    params?.max_price ||
+    (params?.beds && params.beds !== '1') ||
+    (params?.baths && params.baths !== '1') ||
+    params?.status
+  );
+
   // Ambas queries se ejecutan en paralelo en el servidor
   const [featuredProperties, { properties: newProperties, total }] = await Promise.all([
-    getFeaturedProperties(),
+    hasFiltersActive ? Promise.resolve([]) : getFeaturedProperties(),
     getNewProperties({
       page: currentPage,
       size: PAGE_SIZE,
@@ -53,22 +63,24 @@ export default async function Home({ searchParams }: HomePageProps) {
         </section>
 
         {/* Featured Collections */}
-        <section className="mb-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-              <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+        {!hasFiltersActive && featuredProperties.length > 0 && (
+          <section className="mb-16">
+            <div className="flex items-end justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
+                <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+              </div>
+              <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
+                View all <span className="material-icons text-sm">arrow_forward</span>
+              </a>
             </div>
-            <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
-              View all <span className="material-icons text-sm">arrow_forward</span>
-            </a>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {featuredProperties.map((property) => (
-              <FeaturedCard key={property.id} property={property} />
-            ))}
-          </div>
-        </section>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {featuredProperties.map((property) => (
+                <FeaturedCard key={property.id} property={property} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* New in Market con paginación */}
         <section>
