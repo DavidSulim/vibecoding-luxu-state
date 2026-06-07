@@ -22,24 +22,63 @@ export async function getFeaturedProperties(): Promise<Property[]> {
   return (data ?? []).map(mapProperty);
 }
 
+export interface PropertyFilters {
+  page?: number;
+  size?: number;
+  query?: string;
+  type?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  beds?: number;
+  baths?: number;
+  status?: string;
+}
+
 /**
- * Retorna las propiedades NO destacadas con paginación.
- * Usa .range() para hacer la paginación en el servidor (no trae todos los registros).
- *
- * @param page   - Número de página (1-indexed)
- * @param size   - Cantidad de resultados por página (default: PAGE_SIZE)
+ * Retorna las propiedades NO destacadas con paginación y filtros.
  */
 export async function getNewProperties(
-  page: number = 1,
-  size: number = PAGE_SIZE
+  filters: PropertyFilters = {}
 ): Promise<{ properties: Property[]; total: number }> {
+  const page = filters.page || 1;
+  const size = filters.size || PAGE_SIZE;
   const from = (page - 1) * size;
   const to = from + size - 1;
 
-  const { data, error, count } = await supabase
+  let query = supabase
     .from('properties')
     .select('*', { count: 'exact' })
-    .eq('is_featured', false)
+    .eq('is_featured', false);
+
+  if (filters.query) {
+    query = query.or(`location.ilike.%${filters.query}%,title.ilike.%${filters.query}%`);
+  }
+
+  if (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') {
+    query = query.ilike('title', `%${filters.type}%`);
+  }
+
+  if (filters.minPrice) {
+    query = query.gte('price_value', filters.minPrice);
+  }
+
+  if (filters.maxPrice) {
+    query = query.lte('price_value', filters.maxPrice);
+  }
+
+  if (filters.beds) {
+    query = query.gte('beds', filters.beds);
+  }
+
+  if (filters.baths) {
+    query = query.gte('baths', filters.baths);
+  }
+
+  if (filters.status && filters.status !== 'All') {
+    query = query.eq('status', filters.status === 'Buy' ? 'FOR SALE' : 'FOR RENT');
+  }
+
+  const { data, error, count } = await query
     .order('created_at', { ascending: true })
     .range(from, to);
 
