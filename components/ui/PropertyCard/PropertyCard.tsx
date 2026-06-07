@@ -11,7 +11,7 @@ export default function PropertyCard({ property }: { property: Property }) {
           <img 
             alt={property.title} 
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
-            src={property.imageUrl} 
+            src={property.images?.[0] || ''} 
           />
           <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark" onClick={(e) => e.preventDefault()}>
             <span className="material-icons text-lg">favorite_border</span>

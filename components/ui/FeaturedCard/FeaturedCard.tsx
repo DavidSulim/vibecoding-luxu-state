@@ -11,7 +11,7 @@ export default function FeaturedCard({ property }: { property: Property }) {
           <img
             alt={property.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src={property.imageUrl}
+            src={property.images?.[0] || ''}
           />
 
           {/* Top-left badges row */}

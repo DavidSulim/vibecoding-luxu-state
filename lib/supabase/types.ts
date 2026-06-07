@@ -10,7 +10,6 @@ export interface PropertyRow {
   beds: number;
   baths: number;
   area: string;
-  image_url: string;
   images: string[];
   status: 'FOR SALE' | 'FOR RENT';
   is_featured: boolean;
@@ -29,7 +28,6 @@ export interface Property {
   beds: number;
   baths: number;
   area: string;
-  imageUrl: string;
   images: string[];
   status: 'FOR SALE' | 'FOR RENT';
   isFeatured: boolean;
@@ -48,8 +46,7 @@ export function mapProperty(row: PropertyRow): Property {
     beds: row.beds,
     baths: row.baths,
     area: row.area,
-    imageUrl: row.image_url,
-    images: row.images || [row.image_url],
+    images: row.images || [],
     status: row.status,
     isFeatured: row.is_featured,
     tag: row.tag,
