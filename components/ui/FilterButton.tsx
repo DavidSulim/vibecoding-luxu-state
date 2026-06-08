@@ -218,55 +218,59 @@ export default function FilterButton() {
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   <label className="cursor-pointer group relative">
                     <input defaultChecked className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-mosque bg-mosque/5 text-mosque font-medium text-sm flex items-center justify-center gap-2 transition-all peer-checked:bg-mosque/10 peer-checked:border-mosque hover:bg-mosque/10">
-                      <span className="material-icons text-lg">pool</span>
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
+                      <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">pool</span>
                       {t('amenities.Swimming Pool')}
                     </div>
-                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-100 transition-opacity"></div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
-                  <label className="cursor-pointer group">
+                  <label className="cursor-pointer group relative">
                     <input className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         fitness_center
                       </span>
                       {t('amenities.Gym')}
                     </div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
-                  <label className="cursor-pointer group">
+                  <label className="cursor-pointer group relative">
                     <input className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         local_parking
                       </span>
                       {t('amenities.Parking')}
                     </div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
-                  <label className="cursor-pointer group">
+                  <label className="cursor-pointer group relative">
                     <input className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         ac_unit
                       </span>
                       {t('amenities.Air Conditioning')}
                     </div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
-                  <label className="cursor-pointer group">
+                  <label className="cursor-pointer group relative">
                     <input defaultChecked className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-mosque bg-mosque/5 text-mosque font-medium text-sm flex items-center justify-center gap-2 transition-all peer-checked:bg-mosque/10 peer-checked:border-mosque hover:bg-mosque/10">
-                      <span className="material-icons text-lg">wifi</span>
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
+                      <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">wifi</span>
                       {t('amenities.High-speed Wifi')}
                     </div>
-                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-100 transition-opacity"></div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
-                  <label className="cursor-pointer group">
+                  <label className="cursor-pointer group relative">
                     <input className="peer sr-only" type="checkbox" />
-                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
+                    <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque font-medium">
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         deck
                       </span>
                       {t('amenities.Patio / Terrace')}
                     </div>
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </label>
                 </div>
               </section>
