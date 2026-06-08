@@ -31,7 +31,7 @@ export default function LanguageSelector() {
           isPending ? 'opacity-60 cursor-not-allowed' : ''
         }`}
       >
-        <span className="text-base leading-none">{currentLang.flag}</span>
+        <img src={currentLang.flagUrl} alt="" className="w-5 h-3.5 object-cover rounded-xs border border-nordic-dark/10" />
         <span className="hidden sm:inline">{currentLang.name}</span>
         <span className="sm:hidden uppercase">{language}</span>
         <span className={`material-icons text-[16px] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
@@ -60,7 +60,7 @@ export default function LanguageSelector() {
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-base leading-none">{langInfo.flag}</span>
+                  <img src={langInfo.flagUrl} alt="" className="w-5 h-3.5 object-cover rounded-xs border border-nordic-dark/10" />
                   <span>{langInfo.name}</span>
                 </div>
                 {isSelected && (
