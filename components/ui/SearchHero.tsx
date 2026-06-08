@@ -3,10 +3,12 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, FormEvent } from 'react';
 import FilterButton from './FilterButton';
+import { useLanguage } from '@/lib/i18n/context';
 
 export default function SearchHero() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useLanguage();
   
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const currentType = searchParams.get('type') || 'All';
@@ -46,11 +48,11 @@ export default function SearchHero() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="block w-full pl-12 pr-32 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg outline-none"
-          placeholder="Search by city, neighborhood, or address..."
+          placeholder={t('hero.searchPlaceholder')}
           type="text"
         />
         <button type="submit" className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20 cursor-pointer">
-          Search
+          {t('hero.searchButton')}
         </button>
       </form>
       
@@ -65,7 +67,7 @@ export default function SearchHero() {
                 : 'bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5'
             }`}
           >
-            {type}
+            {t(`propertyTypes.${type}`)}
           </button>
         ))}
         <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
@@ -74,3 +76,4 @@ export default function SearchHero() {
     </>
   );
 }
+

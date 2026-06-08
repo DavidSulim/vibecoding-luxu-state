@@ -1,0 +1,106 @@
+{
+  "navbar": {
+    "buy": "Купить",
+    "rent": "Аренда",
+    "sell": "Продать",
+    "savedHomes": "Сохраненные Дома"
+  },
+  "hero": {
+    "findSanctuary": "Найдите свое {sanctuary}",
+    "sanctuary": "убежище",
+    "searchPlaceholder": "Поиск по городу, району или адресу...",
+    "searchButton": "Найти"
+  },
+  "propertyTypes": {
+    "All": "Все",
+    "House": "Дом",
+    "Apartment": "Квартира",
+    "Condo": "Кондо",
+    "Townhouse": "Таунхаус",
+    "Villa": "Вилла",
+    "Penthouse": "Пентхаус",
+    "Any Type": "Любой тип"
+  },
+  "featuredCollections": {
+    "title": "Избранные Коллекции",
+    "subtitle": "Курируемые объекты для взыскательного вкуса.",
+    "viewAll": "Посмотреть все"
+  },
+  "newInMarket": {
+    "title": "Новинки на Рынке",
+    "propertiesAvailable": "Новые возможности — доступно {total} объектов.",
+    "all": "Все",
+    "buy": "Купить",
+    "rent": "Снять"
+  },
+  "propertyCard": {
+    "beds": "{count} Спальня",
+    "baths": "{count} Ванная",
+    "beds_plural": "{count} Спальни",
+    "baths_plural": "{count} Ванные",
+    "area": "{area}"
+  },
+  "propertyDetails": {
+    "in": "в",
+    "propertyFeatures": "Характеристики Объекта",
+    "squareMeters": "Квадратные Метры",
+    "bedrooms": "Спальни",
+    "bathrooms": "Ванные Комнаты",
+    "garage": "Гараж",
+    "aboutThisHome": "Об этом доме",
+    "readMore": "Читать далее",
+    "amenities": "Удобства",
+    "estimatedPayment": "Оценочный Платеж",
+    "startingFrom": "От {price}/мес с первоначальным взносом 20%",
+    "calculateMortgage": "Рассчитать Ипотеку",
+    "scheduleVisit": "Запланировать Визит",
+    "contactAgent": "Связаться с Агентом",
+    "topRatedAgent": "Лучший Агент",
+    "descriptionPart1": "Испытайте современную роскошь в этом архитектурно потрясающем доме. Спроектированная с акцентом на гармонию внутреннего и внешнего пространства, резиденция оснащена стеклянными стенами от пола до потолка, которые заливают интерьеры естественным светом.",
+    "descriptionPart2": "Кухня открытой планировки оснащена первоклассной бытовой техникой и изготовленной на заказ мебелью, что идеально подходит для любителей кулинарии. Отдохните в главной спальне — оазисе релаксации с ванной комнатой в стиле спа и собственным балконом."
+  },
+  "amenities": {
+    "Smart Home System": "Система Умного Дома",
+    "Swimming Pool": "Бассейн",
+    "Central Heating & Cooling": "Центральное Отопление и Кондиционирование",
+    "Electric Vehicle Charging": "Зарядка Электромобилей",
+    "Private Gym": "Частный Тренажерный Зал",
+    "Wine Cellar": "Винный Погреб",
+    "Gym": "Тренажерный Зал",
+    "Parking": "Парковка",
+    "Air Conditioning": "Кондиционер",
+    "High-speed Wifi": "Высокоскоростной Wifi",
+    "Patio / Terrace": "Патио / Терраса"
+  },
+  "filters": {
+    "title": "Фильтры",
+    "location": "Расположение",
+    "locationPlaceholder": "Город, район или адрес",
+    "priceRange": "Диапазон Цен",
+    "minPrice": "Мин. Цена",
+    "maxPrice": "Макс. Цена",
+    "propertyType": "Тип Объекта",
+    "bedrooms": "Спальни",
+    "bathrooms": "Ванные Комнаты",
+    "amenitiesFeatures": "Удобства и Особенности",
+    "clearFilters": "Сбросить все фильтры",
+    "showResults": "Показать Результаты",
+    "any": "Любая"
+  },
+  "pagination": {
+    "prev": "Назад",
+    "next": "Далее"
+  },
+  "status": {
+    "FOR SALE": "ПРОДАЕТСЯ",
+    "FOR RENT": "СДАЕТСЯ",
+    "Buy": "Купить",
+    "Rent": "Снять",
+    "/mo": "/мес"
+  },
+  "tags": {
+    "Exclusive": "Эксклюзив",
+    "New Arrival": "Новинка",
+    "Featured": "Рекомендуемые"
+  }
+}

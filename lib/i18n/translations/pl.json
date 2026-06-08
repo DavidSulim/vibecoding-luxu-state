@@ -1,0 +1,106 @@
+{
+  "navbar": {
+    "buy": "Kupno",
+    "rent": "Wynajem",
+    "sell": "Sprzedaż",
+    "savedHomes": "Zapisane Domy"
+  },
+  "hero": {
+    "findSanctuary": "Znajdź swoją {sanctuary}",
+    "sanctuary": "przystań",
+    "searchPlaceholder": "Szukaj według miasta, dzielnicy lub adresu...",
+    "searchButton": "Szukaj"
+  },
+  "propertyTypes": {
+    "All": "Wszystkie",
+    "House": "Dom",
+    "Apartment": "Apartament",
+    "Condo": "Mieszkanie",
+    "Townhouse": "Kamienica",
+    "Villa": "Willa",
+    "Penthouse": "Penthouse",
+    "Any Type": "Dowolny typ"
+  },
+  "featuredCollections": {
+    "title": "Polecane Kolekcje",
+    "subtitle": "Nieruchomości starannie dobrane dla wymagających.",
+    "viewAll": "Zobacz wszystkie"
+  },
+  "newInMarket": {
+    "title": "Nowe na Rynku",
+    "propertiesAvailable": "Nowe możliwości — {total} dostępnych nieruchomości.",
+    "all": "Wszystkie",
+    "buy": "Kupno",
+    "rent": "Najem"
+  },
+  "propertyCard": {
+    "beds": "{count} Pokój",
+    "baths": "{count} Łaz.",
+    "beds_plural": "{count} Pokoje",
+    "baths_plural": "{count} Łazienki",
+    "area": "{area}"
+  },
+  "propertyDetails": {
+    "in": "w",
+    "propertyFeatures": "Cechy Nieruchomości",
+    "squareMeters": "Metry Kwadratowe",
+    "bedrooms": "Sypialnie",
+    "bathrooms": "Łazienki",
+    "garage": "Garaż",
+    "aboutThisHome": "O tym domu",
+    "readMore": "Czytaj więcej",
+    "amenities": "Udogodnienia",
+    "estimatedPayment": "Szacowana Płatność",
+    "startingFrom": "Już od {price}/mies. przy 20% wpłaty własnej",
+    "calculateMortgage": "Oblicz Kredyt",
+    "scheduleVisit": "Zaplanuj Wizytę",
+    "contactAgent": "Skontaktuj się z Agentem",
+    "topRatedAgent": "Najwyżej Oceniany Agent",
+    "descriptionPart1": "Doświadcz nowoczesnego luksusu w tym imponującym architektonicznie domu. Zaprojektowana z naciskiem na harmonijne łączenie wnętrza z otoczeniem, rezydencja posiada szklane ściany od podłogi do sufitu, które zalewają wnętrza naturalnym światłem.",
+    "descriptionPart2": "Otwarta kuchnia wyposażona jest w najwyższej klasy sprzęt i niestandardowe meble, idealne dla entuzjastów kulinariów. Udaj się do głównej sypialni, będącej oazą relaksu z łazienką w stylu spa i prywatnym balkonem."
+  },
+  "amenities": {
+    "Smart Home System": "System Inteligentnego Domu",
+    "Swimming Pool": "Basen",
+    "Central Heating & Cooling": "Centralne Ogrzewanie i Klimatyzacja",
+    "Electric Vehicle Charging": "Ładowanie Pojazdów Elektrycznych",
+    "Private Gym": "Prywatna Siłownia",
+    "Wine Cellar": "Piwniczka na Wino",
+    "Gym": "Siłownia",
+    "Parking": "Parking",
+    "Air Conditioning": "Klimatyzacja",
+    "High-speed Wifi": "Szybkie Wifi",
+    "Patio / Terrace": "Patio / Taras"
+  },
+  "filters": {
+    "title": "Filtry",
+    "location": "Lokalizacja",
+    "locationPlaceholder": "Miasto, dzielnica lub adres",
+    "priceRange": "Zakres Cen",
+    "minPrice": "Cena Min",
+    "maxPrice": "Cena Max",
+    "propertyType": "Typ Nieruchomości",
+    "bedrooms": "Sypialnie",
+    "bathrooms": "Łazienki",
+    "amenitiesFeatures": "Udogodnienia i Cechy",
+    "clearFilters": "Wyczyść wszystkie filtry",
+    "showResults": "Pokaż Wyniki",
+    "any": "Dowolna"
+  },
+  "pagination": {
+    "prev": "Poprzednia",
+    "next": "Następna"
+  },
+  "status": {
+    "FOR SALE": "NA SPRZEDAŻ",
+    "FOR RENT": "NA WYNAJEM",
+    "Buy": "Kupno",
+    "Rent": "Najem",
+    "/mo": "/mies."
+  },
+  "tags": {
+    "Exclusive": "Ekskluzywne",
+    "New Arrival": "Nowość",
+    "Featured": "Polecane"
+  }
+}

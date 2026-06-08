@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useLanguage } from '@/lib/i18n/context';
 
 interface PaginationProps {
   currentPage: number;
@@ -8,6 +9,8 @@ interface PaginationProps {
 }
 
 export default function Pagination({ currentPage, totalPages }: PaginationProps) {
+  const { t } = useLanguage();
+
   if (totalPages <= 1) return null;
 
   // Genera el array de números de página a mostrar
@@ -22,12 +25,12 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
           className="flex items-center gap-1 px-4 py-2 rounded-lg border border-nordic-dark/10 text-nordic-dark font-medium text-sm hover:border-mosque hover:text-mosque transition-all"
         >
           <span className="material-icons text-base">chevron_left</span>
-          Prev
+          {t('pagination.prev')}
         </Link>
       ) : (
         <span className="flex items-center gap-1 px-4 py-2 rounded-lg border border-nordic-dark/5 text-nordic-dark/30 font-medium text-sm cursor-not-allowed">
           <span className="material-icons text-base">chevron_left</span>
-          Prev
+          {t('pagination.prev')}
         </span>
       )}
 
@@ -54,15 +57,16 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
           href={`?page=${currentPage + 1}`}
           className="flex items-center gap-1 px-4 py-2 rounded-lg border border-nordic-dark/10 text-nordic-dark font-medium text-sm hover:border-mosque hover:text-mosque transition-all"
         >
-          Next
+          {t('pagination.next')}
           <span className="material-icons text-base">chevron_right</span>
         </Link>
       ) : (
         <span className="flex items-center gap-1 px-4 py-2 rounded-lg border border-nordic-dark/5 text-nordic-dark/30 font-medium text-sm cursor-not-allowed">
-          Next
+          {t('pagination.next')}
           <span className="material-icons text-base">chevron_right</span>
         </span>
       )}
     </div>
   );
 }
+

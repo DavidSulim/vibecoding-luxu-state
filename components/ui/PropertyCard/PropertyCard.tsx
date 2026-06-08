@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { Property } from '@/lib/supabase/types';
+import { useLanguage } from '@/lib/i18n/context';
 
 export default function PropertyCard({ property }: { property: Property }) {
+  const { t } = useLanguage();
+
   return (
     <Link href={`/properties/${property.slug}`} className="block h-full">
       <article className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
@@ -17,23 +20,23 @@ export default function PropertyCard({ property }: { property: Property }) {
             <span className="material-icons text-lg">favorite_border</span>
           </button>
           <div className={`absolute bottom-3 left-3 ${property.status === 'FOR RENT' ? 'bg-mosque/90' : 'bg-nordic-dark/90'} text-white text-xs font-bold px-2 py-1 rounded`}>
-            {property.status}
+            {t(`status.${property.status}`)}
           </div>
         </div>
         <div className="p-4 flex flex-col flex-grow">
           <div className="flex justify-between items-baseline mb-2">
             <h3 className="font-bold text-lg text-nordic-dark">
-              {property.priceLabel}{property.priceSuffix && <span className="text-sm font-normal text-nordic-muted">{property.priceSuffix}</span>}
+              {property.priceLabel}{property.priceSuffix && <span className="text-sm font-normal text-nordic-muted">{t(`status.${property.priceSuffix}`)}</span>}
             </h3>
           </div>
           <h4 className="text-nordic-dark font-medium truncate mb-1">{property.title}</h4>
           <p className="text-nordic-muted text-xs mb-4">{property.location}</p>
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
-              <span className="material-icons text-sm text-mosque/80">king_bed</span> {property.beds}
+              <span className="material-icons text-sm text-mosque/80">king_bed</span> {t(property.beds === 1 ? 'propertyCard.beds' : 'propertyCard.beds_plural', { count: property.beds })}
             </div>
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
-              <span className="material-icons text-sm text-mosque/80">bathtub</span> {property.baths}
+              <span className="material-icons text-sm text-mosque/80">bathtub</span> {t(property.baths === 1 ? 'propertyCard.baths' : 'propertyCard.baths_plural', { count: property.baths })}
             </div>
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
               <span className="material-icons text-sm text-mosque/80">square_foot</span> {property.area}
@@ -44,3 +47,4 @@ export default function PropertyCard({ property }: { property: Property }) {
     </Link>
   );
 }
+

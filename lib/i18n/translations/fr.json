@@ -1,0 +1,106 @@
+{
+  "navbar": {
+    "buy": "Acheter",
+    "rent": "Louer",
+    "sell": "Vendre",
+    "savedHomes": "Maisons Enregistrées"
+  },
+  "hero": {
+    "findSanctuary": "Trouvez votre {sanctuary}",
+    "sanctuary": "sanctuaire",
+    "searchPlaceholder": "Rechercher par ville, quartier ou adresse...",
+    "searchButton": "Rechercher"
+  },
+  "propertyTypes": {
+    "All": "Tous",
+    "House": "Maison",
+    "Apartment": "Appartement",
+    "Condo": "Condo",
+    "Townhouse": "Maison de Ville",
+    "Villa": "Villa",
+    "Penthouse": "Penthouse",
+    "Any Type": "N'importe quel type"
+  },
+  "featuredCollections": {
+    "title": "Collections Vedettes",
+    "subtitle": "Propriétés sélectionnées pour l'œil averti.",
+    "viewAll": "Voir tout"
+  },
+  "newInMarket": {
+    "title": "Nouveautés sur le Marché",
+    "propertiesAvailable": "Nouvelles opportunités — {total} propriétés disponibles.",
+    "all": "Tous",
+    "buy": "Acheter",
+    "rent": "Louer"
+  },
+  "propertyCard": {
+    "beds": "{count} Ch.",
+    "baths": "{count} Sdb",
+    "beds_plural": "{count} Ch.",
+    "baths_plural": "{count} Sdb",
+    "area": "{area}"
+  },
+  "propertyDetails": {
+    "in": "à",
+    "propertyFeatures": "Caractéristiques de la Propriété",
+    "squareMeters": "Mètres Carrés",
+    "bedrooms": "Chambres",
+    "bathrooms": "Salles de Bain",
+    "garage": "Garage",
+    "aboutThisHome": "À propos de cette maison",
+    "readMore": "Lire la suite",
+    "amenities": "Équipements",
+    "estimatedPayment": "Paiement Estimé",
+    "startingFrom": "À partir de {price}/mois avec 20% d'acompte",
+    "calculateMortgage": "Calculer l'Hypothèque",
+    "scheduleVisit": "Planifier une Visite",
+    "contactAgent": "Contacter l'Agent",
+    "topRatedAgent": "Agent le Mieux Noté",
+    "descriptionPart1": "Découvrez le luxe moderne dans cette maison à l'architecture époustouflante. Conçue en mettant l'accent sur la vie intérieure-extérieure, la résidence dispose de baies vitrées du sol au plafond qui inondent les intérieurs de lumière naturelle.",
+    "descriptionPart2": "La cuisine à aire ouverte est équipée d'appareils haut de gamme et d'armoires sur mesure, parfaites pour les passionnés de cuisine. Retirez-vous dans la suite principale, un sanctuaire de relaxation avec une baignoire inspirée du spa et un balcon privé."
+  },
+  "amenities": {
+    "Smart Home System": "Système de Maison Intelligente",
+    "Swimming Pool": "Piscine",
+    "Central Heating & Cooling": "Chauffage & Climatisation Centrale",
+    "Electric Vehicle Charging": "Recharge de Véhicule Électrique",
+    "Private Gym": "Gym Privée",
+    "Wine Cellar": "Cave à Vin",
+    "Gym": "Gym",
+    "Parking": "Parking",
+    "Air Conditioning": "Climatisation",
+    "High-speed Wifi": "Wifi haut débit",
+    "Patio / Terrace": "Patio / Terrasse"
+  },
+  "filters": {
+    "title": "Filtres",
+    "location": "Emplacement",
+    "locationPlaceholder": "Ville, quartier ou adresse",
+    "priceRange": "Gamme de Prix",
+    "minPrice": "Prix Min",
+    "maxPrice": "Prix Max",
+    "propertyType": "Type de Propriété",
+    "bedrooms": "Chambres",
+    "bathrooms": "Salles de bain",
+    "amenitiesFeatures": "Équipements & Caractéristiques",
+    "clearFilters": "Effacer tous les filtres",
+    "showResults": "Afficher les Résultats",
+    "any": "Tout"
+  },
+  "pagination": {
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
+  "status": {
+    "FOR SALE": "À VENDRE",
+    "FOR RENT": "À LOUER",
+    "Buy": "Acheter",
+    "Rent": "Louer",
+    "/mo": "/mois"
+  },
+  "tags": {
+    "Exclusive": "Exclusif",
+    "New Arrival": "Nouveauté",
+    "Featured": "En Vedette"
+  }
+}

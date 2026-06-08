@@ -1,0 +1,106 @@
+{
+  "navbar": {
+    "buy": "Comprar",
+    "rent": "Alquilar",
+    "sell": "Vender",
+    "savedHomes": "Casas Guardadas"
+  },
+  "hero": {
+    "findSanctuary": "Encuentra tu {sanctuary}",
+    "sanctuary": "santuario",
+    "searchPlaceholder": "Buscar por ciudad, barrio o dirección...",
+    "searchButton": "Buscar"
+  },
+  "propertyTypes": {
+    "All": "Todos",
+    "House": "Casa",
+    "Apartment": "Apartamento",
+    "Condo": "Condominio",
+    "Townhouse": "Casa Adosada",
+    "Villa": "Villa",
+    "Penthouse": "Ático",
+    "Any Type": "Cualquier Tipo"
+  },
+  "featuredCollections": {
+    "title": "Colecciones Destacadas",
+    "subtitle": "Propiedades seleccionadas para el ojo exigente.",
+    "viewAll": "Ver todas"
+  },
+  "newInMarket": {
+    "title": "Nuevas en el Mercado",
+    "propertiesAvailable": "Nuevas oportunidades — {total} propiedades disponibles.",
+    "all": "Todas",
+    "buy": "Comprar",
+    "rent": "Alquilar"
+  },
+  "propertyCard": {
+    "beds": "{count} Hab.",
+    "baths": "{count} Baños",
+    "beds_plural": "{count} Hab.",
+    "baths_plural": "{count} Baños",
+    "area": "{area}"
+  },
+  "propertyDetails": {
+    "in": "en",
+    "propertyFeatures": "Características de la Propiedad",
+    "squareMeters": "Metros Cuadrados",
+    "bedrooms": "Dormitorios",
+    "bathrooms": "Cuartos de Baño",
+    "garage": "Garaje",
+    "aboutThisHome": "Sobre esta casa",
+    "readMore": "Leer más",
+    "amenities": "Servicios",
+    "estimatedPayment": "Pago Estimado",
+    "startingFrom": "Desde {price}/mes con 20% de entrada",
+    "calculateMortgage": "Calcular Hipoteca",
+    "scheduleVisit": "Programar Visita",
+    "contactAgent": "Contactar Agente",
+    "topRatedAgent": "Agente Destacado",
+    "descriptionPart1": "Experimente el lujo moderno en esta casa arquitectónicamente impresionante. Diseñada con un énfasis en la vida interior-exterior, la residencia cuenta con paredes de vidrio de piso a techo que inundan los interiores con luz natural.",
+    "descriptionPart2": "La cocina de concepto abierto está equipada con electrodomésticos de última generación y gabinetes a medida, ideales para los entusiastas de la cocina. Retírese a la suite principal, un santuario de relajación con un baño de estilo spa y un balcón privado."
+  },
+  "amenities": {
+    "Smart Home System": "Sistema de Hogar Inteligente",
+    "Swimming Pool": "Piscina",
+    "Central Heating & Cooling": "Calefacción y Aire Acondicionado Central",
+    "Electric Vehicle Charging": "Carga de Vehículos Eléctricos",
+    "Private Gym": "Gimnasio Privado",
+    "Wine Cellar": "Bodega de Vinos",
+    "Gym": "Gimnasio",
+    "Parking": "Estacionamiento",
+    "Air Conditioning": "Aire Acondicionado",
+    "High-speed Wifi": "Wifi de alta velocidad",
+    "Patio / Terrace": "Patio / Terraza"
+  },
+  "filters": {
+    "title": "Filtros",
+    "location": "Ubicación",
+    "locationPlaceholder": "Ciudad, barrio o dirección",
+    "priceRange": "Rango de Precios",
+    "minPrice": "Precio Mín",
+    "maxPrice": "Precio Máx",
+    "propertyType": "Tipo de Propiedad",
+    "bedrooms": "Dormitorios",
+    "bathrooms": "Baños",
+    "amenitiesFeatures": "Servicios y Características",
+    "clearFilters": "Limpiar todos los filtros",
+    "showResults": "Mostrar Resultados",
+    "any": "Cualquiera"
+  },
+  "pagination": {
+    "prev": "Anterior",
+    "next": "Siguiente"
+  },
+  "status": {
+    "FOR SALE": "EN VENTA",
+    "FOR RENT": "EN ALQUILER",
+    "Buy": "Comprar",
+    "Rent": "Alquilar",
+    "/mo": "/mes"
+  },
+  "tags": {
+    "Exclusive": "Exclusivo",
+    "New Arrival": "Novedad",
+    "Featured": "Destacado"
+  }
+}

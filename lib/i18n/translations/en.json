@@ -1,0 +1,106 @@
+{
+  "navbar": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "sell": "Sell",
+    "savedHomes": "Saved Homes"
+  },
+  "hero": {
+    "findSanctuary": "Find your {sanctuary}",
+    "sanctuary": "sanctuary",
+    "searchPlaceholder": "Search by city, neighborhood, or address...",
+    "searchButton": "Search"
+  },
+  "propertyTypes": {
+    "All": "All",
+    "House": "House",
+    "Apartment": "Apartment",
+    "Condo": "Condo",
+    "Townhouse": "Townhouse",
+    "Villa": "Villa",
+    "Penthouse": "Penthouse",
+    "Any Type": "Any Type"
+  },
+  "featuredCollections": {
+    "title": "Featured Collections",
+    "subtitle": "Curated properties for the discerning eye.",
+    "viewAll": "View all"
+  },
+  "newInMarket": {
+    "title": "New in Market",
+    "propertiesAvailable": "Fresh opportunities — {total} properties available.",
+    "all": "All",
+    "buy": "Buy",
+    "rent": "Rent"
+  },
+  "propertyCard": {
+    "beds": "{count} Bed",
+    "baths": "{count} Bath",
+    "beds_plural": "{count} Beds",
+    "baths_plural": "{count} Baths",
+    "area": "{area}"
+  },
+  "propertyDetails": {
+    "in": "in",
+    "propertyFeatures": "Property Features",
+    "squareMeters": "Square Meters",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "garage": "Garage",
+    "aboutThisHome": "About this home",
+    "readMore": "Read more",
+    "amenities": "Amenities",
+    "estimatedPayment": "Estimated Payment",
+    "startingFrom": "Starting from {price}/mo with 20% down",
+    "calculateMortgage": "Calculate Mortgage",
+    "scheduleVisit": "Schedule Visit",
+    "contactAgent": "Contact Agent",
+    "topRatedAgent": "Top Rated Agent",
+    "descriptionPart1": "Experience modern luxury in this architecturally stunning home. Designed with an emphasis on indoor-outdoor living, the residence features floor-to-ceiling glass walls that flood the interiors with natural light.",
+    "descriptionPart2": "The open-concept kitchen is equipped with top-of-the-line appliances and custom cabinetry, perfect for culinary enthusiasts. Retreat to the primary suite, a sanctuary of relaxation with a spa-inspired bath and private balcony."
+  },
+  "amenities": {
+    "Smart Home System": "Smart Home System",
+    "Swimming Pool": "Swimming Pool",
+    "Central Heating & Cooling": "Central Heating & Cooling",
+    "Electric Vehicle Charging": "Electric Vehicle Charging",
+    "Private Gym": "Private Gym",
+    "Wine Cellar": "Wine Cellar",
+    "Gym": "Gym",
+    "Parking": "Parking",
+    "Air Conditioning": "Air Conditioning",
+    "High-speed Wifi": "High-speed Wifi",
+    "Patio / Terrace": "Patio / Terrace"
+  },
+  "filters": {
+    "title": "Filters",
+    "location": "Location",
+    "locationPlaceholder": "City, neighborhood, or address",
+    "priceRange": "Price Range",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "propertyType": "Property Type",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "amenitiesFeatures": "Amenities & Features",
+    "clearFilters": "Clear all filters",
+    "showResults": "Show Results",
+    "any": "Any"
+  },
+  "pagination": {
+    "prev": "Prev",
+    "next": "Next"
+  },
+  "status": {
+    "FOR SALE": "FOR SALE",
+    "FOR RENT": "FOR RENT",
+    "Buy": "Buy",
+    "Rent": "Rent",
+    "/mo": "/mo"
+  },
+  "tags": {
+    "Exclusive": "Exclusive",
+    "New Arrival": "New Arrival",
+    "Featured": "Featured"
+  }
+}

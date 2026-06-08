@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useLanguage } from '@/lib/i18n/context';
 
 export default function FilterButton() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
   
@@ -61,7 +63,7 @@ export default function FilterButton() {
         onClick={() => setIsOpen(true)}
         className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors cursor-pointer"
       >
-        <span className="material-icons text-base">tune</span> Filters
+        <span className="material-icons text-base">tune</span> {t('filters.title')}
       </button>
 
       {isOpen && (
@@ -74,7 +76,7 @@ export default function FilterButton() {
           <main className="relative z-20 w-full max-w-2xl bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
             <header className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-30">
-              <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Filters</h1>
+              <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t('filters.title')}</h1>
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 cursor-pointer"
@@ -88,7 +90,7 @@ export default function FilterButton() {
               {/* Section 1: Location */}
               <section>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                  Location
+                  {t('filters.location')}
                 </label>
                 <div className="relative group">
                   <span className="material-icons absolute left-4 top-3.5 text-gray-400 group-focus-within:text-mosque transition-colors">
@@ -96,7 +98,7 @@ export default function FilterButton() {
                   </span>
                   <input
                     className="w-full pl-12 pr-4 py-3 bg-background-light border-0 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-mosque focus:bg-white transition-all shadow-sm outline-none"
-                    placeholder="City, neighborhood, or address"
+                    placeholder={t('filters.locationPlaceholder')}
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
@@ -108,14 +110,14 @@ export default function FilterButton() {
               <section>
                 <div className="flex justify-between items-end mb-4">
                   <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                    Price Range
+                    {t('filters.priceRange')}
                   </label>
-                  <span className="text-sm font-medium text-mosque">Any</span>
+                  <span className="text-sm font-medium text-mosque">{t('filters.any')}</span>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4 mt-6">
                   <div className="bg-background-light p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                    <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Min Price</label>
+                    <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t('filters.minPrice')}</label>
                     <div className="flex items-center">
                       <span className="text-gray-400 mr-1">$</span>
                       <input
@@ -128,7 +130,7 @@ export default function FilterButton() {
                     </div>
                   </div>
                   <div className="bg-background-light p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                    <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Max Price</label>
+                    <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t('filters.maxPrice')}</label>
                     <div className="flex items-center">
                       <span className="text-gray-400 mr-1">$</span>
                       <input
@@ -136,7 +138,7 @@ export default function FilterButton() {
                         type="text"
                         value={maxPrice}
                         onChange={(e) => setMaxPrice(e.target.value)}
-                        placeholder="Any"
+                        placeholder={t('filters.any')}
                       />
                     </div>
                   </div>
@@ -147,7 +149,7 @@ export default function FilterButton() {
               <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                    Property Type
+                    {t('filters.propertyType')}
                   </label>
                   <div className="relative">
                     <select 
@@ -155,13 +157,13 @@ export default function FilterButton() {
                       onChange={(e) => setType(e.target.value)}
                       className="w-full bg-background-light border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 appearance-none focus:ring-2 focus:ring-mosque cursor-pointer outline-none"
                     >
-                      <option>Any Type</option>
-                      <option>House</option>
-                      <option>Apartment</option>
-                      <option>Condo</option>
-                      <option>Townhouse</option>
-                      <option>Villa</option>
-                      <option>Penthouse</option>
+                      <option value="Any Type">{t('propertyTypes.Any Type')}</option>
+                      <option value="House">{t('propertyTypes.House')}</option>
+                      <option value="Apartment">{t('propertyTypes.Apartment')}</option>
+                      <option value="Condo">{t('propertyTypes.Condo')}</option>
+                      <option value="Townhouse">{t('propertyTypes.Townhouse')}</option>
+                      <option value="Villa">{t('propertyTypes.Villa')}</option>
+                      <option value="Penthouse">{t('propertyTypes.Penthouse')}</option>
                     </select>
                     <span className="material-icons absolute right-3 top-3 text-gray-400 pointer-events-none">
                       expand_more
@@ -170,7 +172,7 @@ export default function FilterButton() {
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-900">Bedrooms</span>
+                    <span className="text-sm font-medium text-gray-900">{t('filters.bedrooms')}</span>
                     <div className="flex items-center space-x-3 bg-background-light rounded-full p-1">
                       <button 
                         onClick={() => setBeds(Math.max(1, beds - 1))}
@@ -188,7 +190,7 @@ export default function FilterButton() {
                     </div>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-900">Bathrooms</span>
+                    <span className="text-sm font-medium text-gray-900">{t('filters.bathrooms')}</span>
                     <div className="flex items-center space-x-3 bg-background-light rounded-full p-1">
                       <button 
                         onClick={() => setBaths(Math.max(1, baths - 1))}
@@ -211,14 +213,14 @@ export default function FilterButton() {
               {/* Section 4: Amenities */}
               <section>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-                  Amenities &amp; Features
+                  {t('filters.amenitiesFeatures')}
                 </label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   <label className="cursor-pointer group relative">
                     <input defaultChecked className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-mosque bg-mosque/5 text-mosque font-medium text-sm flex items-center justify-center gap-2 transition-all peer-checked:bg-mosque/10 peer-checked:border-mosque hover:bg-mosque/10">
                       <span className="material-icons text-lg">pool</span>
-                      Swimming Pool
+                      {t('amenities.Swimming Pool')}
                     </div>
                     <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-100 transition-opacity"></div>
                   </label>
@@ -228,7 +230,7 @@ export default function FilterButton() {
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         fitness_center
                       </span>
-                      Gym
+                      {t('amenities.Gym')}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
@@ -237,7 +239,7 @@ export default function FilterButton() {
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         local_parking
                       </span>
-                      Parking
+                      {t('amenities.Parking')}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
@@ -246,14 +248,14 @@ export default function FilterButton() {
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         ac_unit
                       </span>
-                      Air Conditioning
+                      {t('amenities.Air Conditioning')}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input defaultChecked className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-mosque bg-mosque/5 text-mosque font-medium text-sm flex items-center justify-center gap-2 transition-all peer-checked:bg-mosque/10 peer-checked:border-mosque hover:bg-mosque/10">
                       <span className="material-icons text-lg">wifi</span>
-                      High-speed Wifi
+                      {t('amenities.High-speed Wifi')}
                     </div>
                     <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full opacity-100 transition-opacity"></div>
                   </label>
@@ -263,7 +265,7 @@ export default function FilterButton() {
                       <span className="material-icons text-lg text-gray-400 group-hover:text-gray-500 peer-checked:text-mosque">
                         deck
                       </span>
-                      Patio / Terrace
+                      {t('amenities.Patio / Terrace')}
                     </div>
                   </label>
                 </div>
@@ -276,13 +278,13 @@ export default function FilterButton() {
                 onClick={clearFilters}
                 className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors underline decoration-gray-300 underline-offset-4 cursor-pointer"
               >
-                Clear all filters
+                {t('filters.clearFilters')}
               </button>
               <button
                 onClick={applyFilters}
                 className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95 cursor-pointer"
               >
-                Show Results
+                {t('filters.showResults')}
                 <span className="material-icons text-sm">arrow_forward</span>
               </button>
             </footer>

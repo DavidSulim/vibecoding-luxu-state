@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { Property } from '@/lib/supabase/types';
+import { useLanguage } from '@/lib/i18n/context';
 
 export default function FeaturedCard({ property }: { property: Property }) {
+  const { t } = useLanguage();
+
   return (
     <Link href={`/properties/${property.slug}`} className="block h-full">
       <div className="group relative rounded-xl overflow-hidden shadow-soft bg-hint-of-green cursor-pointer h-full">
@@ -20,14 +23,14 @@ export default function FeaturedCard({ property }: { property: Property }) {
             {property.isFeatured && (
               <div className="flex items-center gap-1 bg-amber-400/95 backdrop-blur-sm px-3 py-1 rounded-full shadow-lg">
                 <span className="material-icons text-amber-900 text-xs">star</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-900">Featured</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-900">{t('tags.Featured')}</span>
               </div>
             )}
 
             {/* Tag badge (Exclusive, New Arrival, etc.) */}
             {property.tag && (
               <div className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark">
-                {property.tag}
+                {t(`tags.${property.tag}`)}
               </div>
             )}
           </div>
@@ -38,7 +41,7 @@ export default function FeaturedCard({ property }: { property: Property }) {
               ? 'bg-blue-500/90 text-white'
               : 'bg-mosque/90 text-white'
           }`}>
-            {property.status}
+            {t(`status.${property.status}`)}
           </div>
 
           {/* Wishlist button */}
@@ -60,16 +63,16 @@ export default function FeaturedCard({ property }: { property: Property }) {
             <div className="text-right">
               <span className="text-xl font-semibold text-mosque">{property.priceLabel}</span>
               {property.priceSuffix && (
-                <span className="text-nordic-muted text-sm block">{property.priceSuffix}</span>
+                <span className="text-nordic-muted text-sm block">{t(`status.${property.priceSuffix}`)}</span>
               )}
             </div>
           </div>
           <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5">
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">king_bed</span> {property.beds} Beds
+              <span className="material-icons text-lg">king_bed</span> {t(property.beds === 1 ? 'propertyCard.beds' : 'propertyCard.beds_plural', { count: property.beds })}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">bathtub</span> {property.baths} Baths
+              <span className="material-icons text-lg">bathtub</span> {t(property.baths === 1 ? 'propertyCard.baths' : 'propertyCard.baths_plural', { count: property.baths })}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
               <span className="material-icons text-lg">square_foot</span> {property.area}
@@ -80,4 +83,5 @@ export default function FeaturedCard({ property }: { property: Property }) {
     </Link>
   );
 }
+
 
