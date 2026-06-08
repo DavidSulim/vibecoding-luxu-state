@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import FeaturedCard from '@/components/ui/FeaturedCard';
 import PropertyCard from '@/components/ui/PropertyCard';
@@ -19,6 +20,7 @@ export default async function Home({ searchParams }: HomePageProps) {
   
   const params = await searchParams;
   const currentPage = Math.max(1, Number(params?.page ?? 1));
+  const currentStatus = params?.status || 'All';
 
   const hasFiltersActive = !!(
     params?.q ||
@@ -50,6 +52,27 @@ export default async function Home({ searchParams }: HomePageProps) {
 
   const titleText = t('hero.findSanctuary');
   const titleParts = titleText.split('{sanctuary}');
+
+  // Helper to build queries
+  const createQueryString = (name: string, value: string | null) => {
+    const searchParams = new URLSearchParams();
+    
+    // Copy existing search params except page
+    Object.entries(params).forEach(([key, val]) => {
+      if (val !== undefined && key !== 'page') {
+        searchParams.set(key, val);
+      }
+    });
+    
+    if (value === null) {
+      searchParams.delete(name);
+    } else {
+      searchParams.set(name, value);
+    }
+    
+    const query = searchParams.toString();
+    return query ? `?${query}` : '/';
+  };
 
   return (
     <>
@@ -99,10 +122,37 @@ export default async function Home({ searchParams }: HomePageProps) {
                 {t('newInMarket.propertiesAvailable', { total })}
               </p>
             </div>
-            <div className="hidden md:flex bg-white p-1 rounded-lg">
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">{t('newInMarket.all')}</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{t('newInMarket.buy')}</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{t('newInMarket.rent')}</button>
+            <div className="hidden md:flex bg-white p-1 rounded-lg border border-nordic-dark/5 shadow-xs">
+              <Link 
+                href={createQueryString('status', null)}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${
+                  currentStatus === 'All'
+                    ? 'bg-nordic-dark text-white shadow-sm'
+                    : 'text-nordic-muted hover:text-nordic-dark'
+                }`}
+              >
+                {t('newInMarket.all')}
+              </Link>
+              <Link 
+                href={createQueryString('status', 'Buy')}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${
+                  currentStatus === 'Buy'
+                    ? 'bg-nordic-dark text-white shadow-sm'
+                    : 'text-nordic-muted hover:text-nordic-dark'
+                }`}
+              >
+                {t('newInMarket.buy')}
+              </Link>
+              <Link 
+                href={createQueryString('status', 'Rent')}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${
+                  currentStatus === 'Rent'
+                    ? 'bg-nordic-dark text-white shadow-sm'
+                    : 'text-nordic-muted hover:text-nordic-dark'
+                }`}
+              >
+                {t('newInMarket.rent')}
+              </Link>
             </div>
           </div>
 
