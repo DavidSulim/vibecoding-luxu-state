@@ -3,7 +3,9 @@
     "buy": "Comprar",
     "rent": "Alquilar",
     "sell": "Vender",
-    "savedHomes": "Casas Guardadas"
+    "savedHomes": "Casas Guardadas",
+    "signIn": "Iniciar Sesión",
+    "signOut": "Cerrar Sesión"
   },
   "hero": {
     "findSanctuary": "Encuentra tu {sanctuary}",

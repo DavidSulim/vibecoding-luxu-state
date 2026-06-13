@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
+import { useLanguage } from '@/lib/i18n/context';
 
 export default function UserMenu() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
+  const { t } = useLanguage();
 
   useEffect(() => {
     // Check initial session
@@ -63,7 +65,7 @@ export default function UserMenu() {
         className="flex items-center gap-1.5 pl-3 pr-4 py-2 border border-nordic-dark/10 hover:border-mosque rounded-full ml-2 text-sm font-medium text-nordic-dark hover:text-mosque transition-all cursor-pointer bg-white/50 dark:bg-white/5"
       >
         <span className="material-icons text-lg">account_circle</span>
-        <span>Sign In</span>
+        <span>{t('navbar.signIn')}</span>
       </Link>
     );
   }
@@ -115,7 +117,7 @@ export default function UserMenu() {
               className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-500/10 dark:hover:bg-red-500/20 rounded-lg transition-colors flex items-center gap-2 font-medium cursor-pointer"
             >
               <span className="material-icons text-base">logout</span>
-              Sign Out
+              {t('navbar.signOut')}
             </button>
           </div>
         </>

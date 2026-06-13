@@ -3,7 +3,9 @@
     "buy": "Купить",
     "rent": "Аренда",
     "sell": "Продать",
-    "savedHomes": "Сохраненные Дома"
+    "savedHomes": "Сохраненные Дома",
+    "signIn": "Войти",
+    "signOut": "Выйти"
   },
   "hero": {
     "findSanctuary": "Найдите свое {sanctuary}",

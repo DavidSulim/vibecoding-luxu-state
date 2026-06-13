@@ -3,7 +3,9 @@
     "buy": "Kupno",
     "rent": "Wynajem",
     "sell": "Sprzedaż",
-    "savedHomes": "Zapisane Domy"
+    "savedHomes": "Zapisane Domy",
+    "signIn": "Zaloguj Się",
+    "signOut": "Wyloguj Się"
   },
   "hero": {
     "findSanctuary": "Znajdź swoją {sanctuary}",
