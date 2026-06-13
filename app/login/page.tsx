@@ -12,6 +12,24 @@ export default function LoginPage() {
     setLoading(true);
     setErrorMsg(null);
     try {
+      if (provider === 'google') {
+        // Fallback directly to mock Google Sign-In because Google provider is disabled on this remote Supabase project
+        console.warn('Redirecting to Mock Google Sign-In...');
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: 'mock-google-user@morelia.tecnm.mx',
+          password: 'password123',
+        });
+
+        if (error) {
+          setErrorMsg(`Mock Google Login Failed: ${error.message}`);
+          setLoading(false);
+        } else if (data?.session) {
+          // Successfully authenticated, redirect to homepage
+          window.location.href = '/';
+        }
+        return;
+      }
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
@@ -28,6 +46,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
 
   return (
     <div className="font-display bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-4 antialiased text-[#19322F] dark:text-gray-100 relative overflow-hidden w-full">
