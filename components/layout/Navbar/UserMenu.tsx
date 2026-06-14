@@ -8,17 +8,36 @@ import { useLanguage } from '@/lib/i18n/context';
 
 export default function UserMenu() {
   const [user, setUser] = useState<any>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const { t } = useLanguage();
 
   useEffect(() => {
+    const fetchUserRole = async (userId: string) => {
+      try {
+        const { data, error } = await (supabase.from('user_roles') as any)
+          .select('role')
+          .eq('user_id', userId)
+          .single();
+        setIsAdmin(data?.role === 'admin');
+      } catch (err) {
+        console.error('Error fetching role:', err);
+        setIsAdmin(false);
+      }
+    };
+
     // Check initial session
     const getInitialSession = async () => {
       try {
         const { data: { session } } = await supabase.auth.getSession();
         setUser(session?.user ?? null);
+        if (session?.user) {
+          await fetchUserRole(session.user.id);
+        } else {
+          setIsAdmin(false);
+        }
       } catch (err) {
         console.error('Error fetching session:', err);
       } finally {
@@ -31,6 +50,11 @@ export default function UserMenu() {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (session?.user) {
+        fetchUserRole(session.user.id);
+      } else {
+        setIsAdmin(false);
+      }
       setLoading(false);
     });
 
@@ -112,6 +136,17 @@ export default function UserMenu() {
                 {user.email}
               </p>
             </div>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setIsOpen(false)}
+                className="w-full text-left px-3 py-2 text-sm text-nordic-dark dark:text-white hover:bg-mosque/10 dark:hover:bg-mosque/20 rounded-lg transition-colors flex items-center gap-2 font-medium cursor-pointer mb-2"
+              >
+                <span className="material-icons text-base">admin_panel_settings</span>
+                Admin Console
+              </Link>
+            )}
+
             <button
               onClick={handleLogout}
               className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-500/10 dark:hover:bg-red-500/20 rounded-lg transition-colors flex items-center gap-2 font-medium cursor-pointer"

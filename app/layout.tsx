@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { getLanguageServer } from "@/lib/i18n/server";
 import { LanguageProvider } from "@/lib/i18n/context";
+import CookieSync from "@/components/auth/CookieSync";
 
 export const metadata: Metadata = {
   title: "LuxeEstate - Premium Real Estate",
@@ -24,6 +25,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background-light text-nordic-dark font-display selection:bg-mosque selection:text-white">
         <LanguageProvider initialLanguage={lang}>
+          <CookieSync />
           {children}
         </LanguageProvider>
       </body>
