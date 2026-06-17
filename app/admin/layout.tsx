@@ -51,6 +51,15 @@ export default function AdminLayout({
     checkAuth();
   }, [router]);
 
+  const handleSignOut = async () => {
+    try {
+      await supabase.auth.signOut();
+      router.push('/login');
+    } catch (err) {
+      console.error('Error signing out:', err);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background-light dark:bg-background-dark flex flex-col items-center justify-center">
@@ -87,6 +96,10 @@ export default function AdminLayout({
   const formattedName = nameParts.map((p: string) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
   const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(formattedName)}&background=006655&color=fff&size=128`;
 
+  // Get active route name
+  const isPropertiesActive = pathname.startsWith('/admin/properties');
+  const isUsersActive = pathname.startsWith('/admin/users');
+
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark text-nordic dark:text-gray-100 font-display flex flex-col antialiased">
       {/* Navbar */}
@@ -96,19 +109,24 @@ export default function AdminLayout({
             
             {/* Logo & Primary Nav */}
             <div className="flex">
-              <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+              <Link href="/" className="flex-shrink-0 flex items-center gap-3 cursor-pointer">
                 <div className="w-8 h-8 rounded bg-mosque flex items-center justify-center text-white font-bold text-lg">
                   <span className="material-symbols-outlined text-xl leading-none">apartment</span>
                 </div>
-                <span className="font-bold text-xl tracking-tight text-nordic dark:text-white">LuxeEstate</span>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                  <span className="font-bold text-xl tracking-tight text-nordic dark:text-white leading-none">LuxeEstate</span>
+                  <span className="text-[10px] sm:text-xs bg-mosque/10 text-mosque dark:bg-mosque/35 dark:text-hint-green px-2 py-0.5 rounded-full font-semibold border border-mosque/10">
+                    {isPropertiesActive ? 'Properties Console' : isUsersActive ? 'Users Console' : 'Admin Console'}
+                  </span>
+                </div>
               </Link>
               
               <div className="hidden md:ml-10 md:flex md:space-x-8">
                 <Link 
                   href="/admin/properties"
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition-colors ${
-                    pathname.startsWith('/admin/properties') 
-                      ? 'border-mosque text-nordic dark:text-white' 
+                    isPropertiesActive 
+                      ? 'border-mosque text-mosque dark:text-hint-green dark:border-hint-green' 
                       : 'border-transparent text-nordic/60 hover:text-mosque hover:border-mosque/30 dark:text-gray-400'
                   }`}
                 >
@@ -117,8 +135,8 @@ export default function AdminLayout({
                 <Link 
                   href="/admin/users"
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition-colors ${
-                    pathname.startsWith('/admin/users') 
-                      ? 'border-mosque text-nordic dark:text-white' 
+                    isUsersActive 
+                      ? 'border-mosque text-mosque dark:text-hint-green dark:border-hint-green' 
                       : 'border-transparent text-nordic/60 hover:text-mosque hover:border-mosque/30 dark:text-gray-400'
                   }`}
                 >
@@ -136,6 +154,15 @@ export default function AdminLayout({
                 <span className="material-icons text-sm">home</span>
                 Back to Site
               </Link>
+
+              <button 
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-red-500/10 hover:border-red-500 rounded-full text-xs font-semibold text-red-650 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20 transition-all cursor-pointer"
+                title="Cerrar Sesión"
+              >
+                <span className="material-icons text-sm">logout</span>
+                Cerrar Sesión
+              </button>
 
               <div className="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-750">
                 <div className="flex flex-col items-end hidden sm:flex">

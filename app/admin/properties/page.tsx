@@ -30,9 +30,18 @@ export default function AdminPropertiesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterFeatured, setFilterFeatured] = useState<boolean | null>(null); // null = all, true = featured only
 
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
+
   useEffect(() => {
     fetchProperties();
   }, []);
+
+  // Reset page to 1 on filter/search change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, filterFeatured]);
 
   const showToast = (text: string, type: 'success' | 'error' = 'success') => {
     setToastMessage({ text, type });
@@ -103,6 +112,12 @@ export default function AdminPropertiesPage() {
     return matchesSearch && matchesFeatured;
   });
 
+  const totalFiltered = filteredProperties.length;
+  const totalPages = Math.ceil(totalFiltered / PAGE_SIZE) || 1;
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = (safeCurrentPage - 1) * PAGE_SIZE;
+  const paginatedProperties = filteredProperties.slice(startIndex, startIndex + PAGE_SIZE);
+
   // Dynamic calculations
   const totalListings = properties.length;
   const activeCount = properties.length; // All seeded properties are active
@@ -124,6 +139,13 @@ export default function AdminPropertiesPage() {
           <span className="text-sm font-medium">{toastMessage.text}</span>
         </div>
       )}
+
+      {/* Route Indicator Breadcrumb */}
+      <nav className="flex items-center gap-2 text-xs text-nordic/50 dark:text-gray-500 mb-2">
+        <span className="font-medium">Admin Console</span>
+        <span className="material-icons text-[14px]">chevron_right</span>
+        <span className="text-mosque dark:text-hint-green font-semibold">Properties Management</span>
+      </nav>
 
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -231,7 +253,7 @@ export default function AdminPropertiesPage() {
           <div className="p-12 text-center text-gray-400">No properties found matching your search.</div>
         ) : (
           <div className="divide-y divide-gray-100 dark:divide-mosque/10">
-            {filteredProperties.map((property) => {
+            {paginatedProperties.map((property) => {
               const mainImage = property.images && property.images.length > 0 
                 ? property.images[0] 
                 : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80';
@@ -329,7 +351,7 @@ export default function AdminPropertiesPage() {
                     </button>
                     <button 
                       onClick={() => handleDeletePlaceholder(property.title)}
-                      className="p-2 rounded-lg text-gray-455 hover:text-red-650 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer" 
+                      className="p-2 rounded-lg text-gray-455 hover:text-red-655 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer" 
                       title="Delete Property"
                     >
                       <span className="material-icons text-xl">delete_outline</span>
@@ -345,11 +367,23 @@ export default function AdminPropertiesPage() {
         {/* Pagination Footer */}
         <div className="px-6 py-4 border-t border-gray-100 dark:border-mosque/20 flex items-center justify-between bg-gray-50/50 dark:bg-mosque/5">
           <div className="text-sm text-gray-500 dark:text-gray-400">
-            Showing <span className="font-medium text-nordic dark:text-white">1</span> to <span className="font-medium text-nordic dark:text-white">{filteredProperties.length}</span> of <span className="font-medium text-nordic dark:text-white">{properties.length}</span> results
+            Showing <span className="font-medium text-nordic dark:text-white">{totalFiltered === 0 ? 0 : startIndex + 1}</span> to <span className="font-medium text-nordic dark:text-white">{Math.min(startIndex + PAGE_SIZE, totalFiltered)}</span> of <span className="font-medium text-nordic dark:text-white">{totalFiltered}</span> results
           </div>
           <div className="flex gap-2">
-            <button disabled className="px-3 py-1 text-sm border border-gray-200 dark:border-mosque/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-mosque/20 disabled:opacity-50 cursor-pointer">Previous</button>
-            <button disabled className="px-3 py-1 text-sm border border-gray-200 dark:border-mosque/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-mosque/20 disabled:opacity-50 cursor-pointer">Next</button>
+            <button 
+              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+              disabled={safeCurrentPage === 1}
+              className="px-3 py-1 text-sm border border-gray-200 dark:border-mosque/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-mosque/20 disabled:opacity-50 cursor-pointer"
+            >
+              Previous
+            </button>
+            <button 
+              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+              disabled={safeCurrentPage === totalPages}
+              className="px-3 py-1 text-sm border border-gray-200 dark:border-mosque/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-mosque/20 disabled:opacity-50 cursor-pointer"
+            >
+              Next
+            </button>
           </div>
         </div>
       </div>

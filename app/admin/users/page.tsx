@@ -209,6 +209,13 @@ export default function AdminUsersPage() {
         </div>
       )}
 
+      {/* Route Indicator Breadcrumb */}
+      <nav className="flex items-center gap-2 text-xs text-nordic/50 dark:text-gray-500 mb-2">
+        <span className="font-medium">Admin Console</span>
+        <span className="material-icons text-[14px]">chevron_right</span>
+        <span className="text-mosque dark:text-hint-green font-semibold">User Directory</span>
+      </nav>
+
       {/* Header section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
