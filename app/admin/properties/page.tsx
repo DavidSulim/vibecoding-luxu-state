@@ -24,6 +24,7 @@ export default function AdminPropertiesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [lastDeletedProperty, setLastDeletedProperty] = useState<Property | null>(null);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   // Search & Filter
@@ -45,7 +46,7 @@ export default function AdminPropertiesPage() {
 
   const showToast = (text: string, type: 'success' | 'error' = 'success') => {
     setToastMessage({ text, type });
-    setTimeout(() => setToastMessage(null), 4000);
+    setTimeout(() => setToastMessage(null), 5000); // 5 seconds to give time for undo
   };
 
   const fetchProperties = async () => {
@@ -89,8 +90,53 @@ export default function AdminPropertiesPage() {
     }
   };
 
-  const handleDeletePlaceholder = (title: string) => {
-    showToast(`Delete feature is restricted. Property "${title}" remains active.`, 'error');
+  const handleDeleteProperty = async (property: Property) => {
+    setUpdatingId(property.id);
+    try {
+      const { error } = await (supabase as any)
+        .from('properties')
+        .delete()
+        .eq('id', property.id);
+
+      if (error) throw error;
+
+      // Save to lastDeletedProperty for undo
+      setLastDeletedProperty(property);
+      
+      // Update state locally
+      setProperties(prev => prev.filter(p => p.id !== property.id));
+      
+      // Show toast with custom undo message
+      showToast(`Property "${property.title}" deleted.`);
+    } catch (err: any) {
+      console.error('Error deleting property:', err);
+      showToast(err.message || 'Failed to delete property.', 'error');
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const handleUndoDelete = async () => {
+    if (!lastDeletedProperty) return;
+    
+    setUpdatingId(lastDeletedProperty.id);
+    try {
+      const { error } = await (supabase as any)
+        .from('properties')
+        .insert(lastDeletedProperty);
+
+      if (error) throw error;
+
+      // Put back in state
+      setProperties(prev => [lastDeletedProperty, ...prev]);
+      showToast(`Property "${lastDeletedProperty.title}" restored successfully.`);
+      setLastDeletedProperty(null);
+    } catch (err: any) {
+      console.error('Error restoring property:', err);
+      showToast(err.message || 'Failed to restore property.', 'error');
+    } finally {
+      setUpdatingId(null);
+    }
   };
 
   const handleEditPlaceholder = (title: string) => {
@@ -128,15 +174,26 @@ export default function AdminPropertiesPage() {
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3.5 rounded-xl shadow-lg border animate-slide-up bg-white dark:bg-gray-800 ${
+        <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-4 px-4 py-3.5 rounded-xl shadow-lg border animate-slide-up bg-white dark:bg-gray-800 ${
           toastMessage.type === 'success'
             ? 'border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
             : 'border-red-500/20 text-red-600 dark:text-red-400'
         }`}>
-          <span className="material-icons text-lg">
-            {toastMessage.type === 'success' ? 'check_circle' : 'error'}
-          </span>
-          <span className="text-sm font-medium">{toastMessage.text}</span>
+          <div className="flex items-center gap-2">
+            <span className="material-icons text-lg">
+              {toastMessage.type === 'success' ? 'check_circle' : 'error'}
+            </span>
+            <span className="text-sm font-medium">{toastMessage.text}</span>
+          </div>
+          {lastDeletedProperty && toastMessage.text.includes('deleted') && (
+            <button 
+              onClick={handleUndoDelete}
+              className="px-2.5 py-1 text-xs font-bold bg-mosque text-white rounded-lg hover:bg-[#004d40] transition-all cursor-pointer shadow-sm ml-2 flex items-center gap-1"
+            >
+              <span className="material-icons text-xs">undo</span>
+              Deshacer
+            </button>
+          )}
         </div>
       )}
 
@@ -163,12 +220,12 @@ export default function AdminPropertiesPage() {
             <span className="material-icons text-base">filter_list</span>
             {filterFeatured === null ? 'Filter: All' : filterFeatured ? 'Filter: Featured' : 'Filter: Standard'}
           </button>
-          <button 
-            onClick={handleAddPlaceholder}
+          <Link 
+            href="/admin/properties/new"
             className="bg-mosque hover:bg-[#004d40] text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 cursor-pointer"
           >
             <span className="material-icons text-base">add</span> Add New Property
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -342,19 +399,22 @@ export default function AdminPropertiesPage() {
                     >
                       <span className="material-icons text-xl">visibility</span>
                     </Link>
-                    <button 
-                      onClick={() => handleEditPlaceholder(property.title)}
-                      className="p-2 rounded-lg text-gray-455 hover:text-mosque hover:bg-hint-green/30 transition-all cursor-pointer" 
+                    <Link 
+                      href={`/admin/properties/edit/${property.id}`}
+                      className="p-2 rounded-lg text-gray-455 hover:text-mosque hover:bg-hint-green/30 transition-all cursor-pointer inline-flex items-center justify-center" 
                       title="Edit Property"
                     >
                       <span className="material-icons text-xl">edit</span>
-                    </button>
+                    </Link>
                     <button 
-                      onClick={() => handleDeletePlaceholder(property.title)}
-                      className="p-2 rounded-lg text-gray-455 hover:text-red-655 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer" 
+                      onClick={() => handleDeleteProperty(property)}
+                      disabled={updatingId === property.id}
+                      className="p-2 rounded-lg text-gray-455 hover:text-red-655 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" 
                       title="Delete Property"
                     >
-                      <span className="material-icons text-xl">delete_outline</span>
+                      <span className="material-icons text-xl">
+                        {updatingId === property.id ? 'sync' : 'delete_outline'}
+                      </span>
                     </button>
                   </div>
 
