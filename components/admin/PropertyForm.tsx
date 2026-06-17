@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
+import MapClient from '@/components/ui/MapClient';
 
 interface Property {
   id?: string;
@@ -586,19 +587,29 @@ export default function PropertyForm({
                 </div>
               </div>
 
-              {/* Map Preview Graphic */}
-              <div className="relative h-48 w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200 dark:border-mosque/20 group">
-                <img 
-                  alt="Map view of city streets" 
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8"
-                />
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <span className="bg-white/90 text-nordic px-3 py-1.5 rounded shadow-sm backdrop-blur-sm text-xs font-bold font-sf-pro flex items-center gap-1">
-                    <span className="material-icons text-sm text-mosque">map</span> Location Enabled
-                  </span>
+              {/* Map Preview */}
+              {latitude !== '' && longitude !== '' && !isNaN(Number(latitude)) && !isNaN(Number(longitude)) ? (
+                <div className="relative w-full rounded-lg overflow-hidden border border-gray-200 dark:border-mosque/20 shadow-sm z-0">
+                  <MapClient 
+                    locationTitle={title || 'Property Location'} 
+                    lat={Number(latitude)} 
+                    lng={Number(longitude)} 
+                  />
                 </div>
-              </div>
+              ) : (
+                <div className="relative h-48 w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200 dark:border-mosque/20 group">
+                  <img 
+                    alt="Map view of city streets" 
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" 
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span className="bg-white/90 text-nordic px-3 py-1.5 rounded shadow-sm backdrop-blur-sm text-xs font-bold font-sf-pro flex items-center gap-1">
+                      <span className="material-icons text-sm text-mosque">map_off</span> Enter coordinates to view map
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
