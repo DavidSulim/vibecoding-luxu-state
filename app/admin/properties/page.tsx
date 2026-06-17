@@ -11,12 +11,15 @@ interface Property {
   location: string;
   price_value: number;
   price_label: string;
+  price_suffix?: string | null;
   status: 'FOR SALE' | 'FOR RENT';
   is_featured: boolean;
   beds: number;
   baths: number;
   area: string;
   images: string[];
+  tag?: string | null;
+  created_at?: string;
 }
 
 export default function AdminPropertiesPage() {
@@ -55,7 +58,7 @@ export default function AdminPropertiesPage() {
     try {
       const { data, error } = await supabase
         .from('properties')
-        .select('id, slug, title, location, price_value, price_label, status, is_featured, beds, baths, area, images')
+        .select('*')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
