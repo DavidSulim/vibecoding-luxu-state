@@ -12,6 +12,7 @@ export async function getFeaturedProperties(): Promise<Property[]> {
     .from('properties')
     .select('*')
     .eq('is_featured', true)
+    .eq('is_active', true)
     .order('created_at', { ascending: true })
     .limit(2);
 
@@ -49,7 +50,8 @@ export async function getNewProperties(
   let query = supabase
     .from('properties')
     .select('*', { count: 'exact' })
-    .eq('is_featured', false);
+    .eq('is_featured', false)
+    .eq('is_active', true);
 
   if (filters.query) {
     query = query.or(`location.ilike.%${filters.query}%,title.ilike.%${filters.query}%`);
@@ -103,6 +105,7 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
     .from('properties')
     .select('*')
     .eq('slug', slug)
+    .eq('is_active', true)
     .single();
 
   if (error) {

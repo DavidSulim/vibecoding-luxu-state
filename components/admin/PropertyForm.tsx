@@ -23,6 +23,7 @@ interface Property {
   tag: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  is_active?: boolean;
 }
 
 interface PropertyFormProps {
@@ -53,6 +54,7 @@ export default function PropertyForm({
   const [images, setImages] = useState<string[]>([]);
   const [latitude, setLatitude] = useState<string>('');
   const [longitude, setLongitude] = useState<string>('');
+  const [isActive, setIsActive] = useState(true);
   
   // UI Only States (For design parity)
   const [propertyType, setPropertyType] = useState('apartment');
@@ -90,6 +92,7 @@ export default function PropertyForm({
       setImages(initialData.images || []);
       setLatitude(initialData.latitude !== undefined && initialData.latitude !== null ? String(initialData.latitude) : '');
       setLongitude(initialData.longitude !== undefined && initialData.longitude !== null ? String(initialData.longitude) : '');
+      setIsActive(initialData.is_active !== undefined ? !!initialData.is_active : true);
     }
   }, [initialData]);
 
@@ -207,6 +210,7 @@ export default function PropertyForm({
       tag,
       latitude: latitude !== '' ? Number(latitude) : null,
       longitude: longitude !== '' ? Number(longitude) : null,
+      is_active: isActive,
     };
 
     try {
@@ -301,18 +305,31 @@ export default function PropertyForm({
                 <h2 className="text-xl font-bold text-nordic dark:text-white">Basic Information</h2>
               </div>
               
-              {/* Featured switch inside Basic info */}
-              <label className="flex items-center gap-2 cursor-pointer group">
-                <input 
-                  type="checkbox" 
-                  checked={isFeatured} 
-                  onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="w-4 h-4 text-mosque border-gray-350 rounded focus:ring-mosque cursor-pointer"
-                />
-                <span className="text-sm font-semibold text-gray-650 group-hover:text-nordic dark:text-gray-300 dark:group-hover:text-white transition-colors">
-                  Featured Property
-                </span>
-              </label>
+              {/* Status switches inside Basic info */}
+              <div className="flex gap-5">
+                <label className="flex items-center gap-2 cursor-pointer group">
+                  <input 
+                    type="checkbox" 
+                    checked={isActive} 
+                    onChange={(e) => setIsActive(e.target.checked)}
+                    className="w-4 h-4 text-mosque border-gray-350 rounded focus:ring-mosque cursor-pointer"
+                  />
+                  <span className="text-sm font-semibold text-gray-650 group-hover:text-nordic dark:text-gray-300 dark:group-hover:text-white transition-colors">
+                    Active Listing
+                  </span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer group">
+                  <input 
+                    type="checkbox" 
+                    checked={isFeatured} 
+                    onChange={(e) => setIsFeatured(e.target.checked)}
+                    className="w-4 h-4 text-mosque border-gray-350 rounded focus:ring-mosque cursor-pointer"
+                  />
+                  <span className="text-sm font-semibold text-gray-650 group-hover:text-nordic dark:text-gray-300 dark:group-hover:text-white transition-colors">
+                    Featured Property
+                  </span>
+                </label>
+              </div>
             </div>
             
             <div className="p-8 space-y-6">

@@ -20,6 +20,7 @@ interface Property {
   images: string[];
   tag?: string | null;
   created_at?: string;
+  is_active: boolean;
 }
 
 export default function AdminPropertiesPage() {
@@ -93,50 +94,25 @@ export default function AdminPropertiesPage() {
     }
   };
 
-  const handleDeleteProperty = async (property: Property) => {
+  const handleToggleActive = async (property: Property) => {
     setUpdatingId(property.id);
     try {
-      const { error } = await (supabase as any)
-        .from('properties')
-        .delete()
+      const newVal = !property.is_active;
+      const { error } = await (supabase.from('properties') as any)
+        .update({ is_active: newVal })
         .eq('id', property.id);
 
       if (error) throw error;
 
-      // Save to lastDeletedProperty for undo
-      setLastDeletedProperty(property);
-      
       // Update state locally
-      setProperties(prev => prev.filter(p => p.id !== property.id));
+      setProperties(prev =>
+        prev.map(p => p.id === property.id ? { ...p, is_active: newVal } : p)
+      );
       
-      // Show toast with custom undo message
-      showToast(`Property "${property.title}" deleted.`);
+      showToast(`Property "${property.title}" ${newVal ? 'activated' : 'deactivated'}.`);
     } catch (err: any) {
-      console.error('Error deleting property:', err);
-      showToast(err.message || 'Failed to delete property.', 'error');
-    } finally {
-      setUpdatingId(null);
-    }
-  };
-
-  const handleUndoDelete = async () => {
-    if (!lastDeletedProperty) return;
-    
-    setUpdatingId(lastDeletedProperty.id);
-    try {
-      const { error } = await (supabase as any)
-        .from('properties')
-        .insert(lastDeletedProperty);
-
-      if (error) throw error;
-
-      // Put back in state
-      setProperties(prev => [lastDeletedProperty, ...prev]);
-      showToast(`Property "${lastDeletedProperty.title}" restored successfully.`);
-      setLastDeletedProperty(null);
-    } catch (err: any) {
-      console.error('Error restoring property:', err);
-      showToast(err.message || 'Failed to restore property.', 'error');
+      console.error('Error updating active status:', err);
+      showToast(err.message || 'Failed to update property status.', 'error');
     } finally {
       setUpdatingId(null);
     }
@@ -169,7 +145,7 @@ export default function AdminPropertiesPage() {
 
   // Dynamic calculations
   const totalListings = properties.length;
-  const activeCount = properties.length; // All seeded properties are active
+  const activeCount = properties.filter(p => p.is_active).length;
   const featuredCount = properties.filter(p => p.is_featured).length;
 
   return (
@@ -364,7 +340,7 @@ export default function AdminPropertiesPage() {
                   </div>
 
                   {/* Status */}
-                  <div className="col-span-6 md:col-span-2">
+                  <div className="col-span-6 md:col-span-2 flex flex-col gap-1.5 items-start">
                     <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
                       property.status === 'FOR SALE'
                         ? 'bg-hint-green text-mosque border-mosque/10'
@@ -373,6 +349,11 @@ export default function AdminPropertiesPage() {
                       <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${property.status === 'FOR SALE' ? 'bg-mosque' : 'bg-sky-500'}`}></span>
                       {property.status === 'FOR SALE' ? 'For Sale' : 'For Rent'}
                     </span>
+                    {!property.is_active && (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-750 dark:bg-red-950/40 dark:text-red-300 border border-red-200 dark:border-red-900/30 uppercase tracking-wider">
+                        Inactive
+                      </span>
+                    )}
                   </div>
 
                   {/* Featured Status (Custom addition to table matching original admin page functionality) */}
@@ -410,13 +391,17 @@ export default function AdminPropertiesPage() {
                       <span className="material-icons text-xl">edit</span>
                     </Link>
                     <button 
-                      onClick={() => handleDeleteProperty(property)}
+                      onClick={() => handleToggleActive(property)}
                       disabled={updatingId === property.id}
-                      className="p-2 rounded-lg text-gray-455 hover:text-red-655 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" 
-                      title="Delete Property"
+                      className={`p-2 rounded-lg transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                        property.is_active 
+                          ? 'text-gray-455 hover:text-red-655 hover:bg-red-50 dark:hover:bg-red-900/20' 
+                          : 'text-gray-455 hover:text-emerald-650 hover:bg-emerald-50 dark:hover:bg-emerald-950/20'
+                      }`} 
+                      title={property.is_active ? "Deactivate Property" : "Activate Property"}
                     >
                       <span className="material-icons text-xl">
-                        {updatingId === property.id ? 'sync' : 'delete_outline'}
+                        {updatingId === property.id ? 'sync' : property.is_active ? 'block' : 'check_circle'}
                       </span>
                     </button>
                   </div>
