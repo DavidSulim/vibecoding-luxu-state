@@ -15,6 +15,8 @@ export interface PropertyRow {
   is_featured: boolean;
   tag: string | null;
   created_at: string;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 // Tipo normalizado para usar en los componentes (camelCase)
@@ -32,6 +34,8 @@ export interface Property {
   status: 'FOR SALE' | 'FOR RENT';
   isFeatured: boolean;
   tag: string | null;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 // Mapea una fila de Supabase al tipo normalizado de la UI
@@ -50,5 +54,7 @@ export function mapProperty(row: PropertyRow): Property {
     status: row.status,
     isFeatured: row.is_featured,
     tag: row.tag,
+    latitude: row.latitude,
+    longitude: row.longitude,
   };
 }

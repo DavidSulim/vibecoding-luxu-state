@@ -20,6 +20,8 @@ interface Property {
   status: 'FOR SALE' | 'FOR RENT';
   is_featured: boolean;
   tag: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 interface PropertyFormProps {
@@ -48,6 +50,8 @@ export default function PropertyForm({
   const [isFeatured, setIsFeatured] = useState(false);
   const [tag, setTag] = useState<string | null>(null);
   const [images, setImages] = useState<string[]>([]);
+  const [latitude, setLatitude] = useState<string>('');
+  const [longitude, setLongitude] = useState<string>('');
   
   // UI Only States (For design parity)
   const [propertyType, setPropertyType] = useState('apartment');
@@ -83,6 +87,8 @@ export default function PropertyForm({
       setIsFeatured(!!initialData.is_featured);
       setTag(initialData.tag || null);
       setImages(initialData.images || []);
+      setLatitude(initialData.latitude !== undefined && initialData.latitude !== null ? String(initialData.latitude) : '');
+      setLongitude(initialData.longitude !== undefined && initialData.longitude !== null ? String(initialData.longitude) : '');
     }
   }, [initialData]);
 
@@ -198,6 +204,8 @@ export default function PropertyForm({
       images,
       is_featured: isFeatured,
       tag,
+      latitude: latitude !== '' ? Number(latitude) : null,
+      longitude: longitude !== '' ? Number(longitude) : null,
     };
 
     try {
@@ -545,6 +553,37 @@ export default function PropertyForm({
                   onChange={(e) => setLocation(e.target.value)}
                   required
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-nordic dark:text-gray-300 mb-1.5 font-sf-pro" htmlFor="latitude">
+                    Latitude
+                  </label>
+                  <input 
+                    className="w-full px-4 py-2.5 rounded-md border-gray-200 dark:border-mosque/30 bg-white dark:bg-[#1a3833] text-nordic dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro" 
+                    id="latitude" 
+                    placeholder="e.g. 37.4419" 
+                    type="number"
+                    step="any"
+                    value={latitude}
+                    onChange={(e) => setLatitude(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-nordic dark:text-gray-300 mb-1.5 font-sf-pro" htmlFor="longitude">
+                    Longitude
+                  </label>
+                  <input 
+                    className="w-full px-4 py-2.5 rounded-md border-gray-200 dark:border-mosque/30 bg-white dark:bg-[#1a3833] text-nordic dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro" 
+                    id="longitude" 
+                    placeholder="e.g. -122.1430" 
+                    type="number"
+                    step="any"
+                    value={longitude}
+                    onChange={(e) => setLongitude(e.target.value)}
+                  />
+                </div>
               </div>
 
               {/* Map Preview Graphic */}

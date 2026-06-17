@@ -90,7 +90,11 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
 
               {/* Map Card */}
               <div className="bg-white p-2 rounded-xl shadow-sm border border-mosque/5 relative">
-                <MapClient locationTitle={property.title} />
+                <MapClient 
+                  locationTitle={property.title} 
+                  lat={property.latitude !== null ? property.latitude : undefined}
+                  lng={property.longitude !== null ? property.longitude : undefined}
+                />
               </div>
             </div>
           </div>
