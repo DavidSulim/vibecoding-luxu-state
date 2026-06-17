@@ -90,11 +90,9 @@ export default function AdminLayout({
     );
   }
 
-  // Fallback name/avatar
-  const userEmail = currentUser?.email || 'admin@luxeestate.com';
-  const nameParts = userEmail.split('@')[0].split(/[._-]/);
-  const formattedName = nameParts.map((p: string) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
-  const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(formattedName)}&background=006655&color=fff&size=128`;
+  // Get name and avatar from user metadata if they exist
+  const formattedName = currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || currentUser?.email?.split('@')[0] || 'User';
+  const avatarUrl = currentUser?.user_metadata?.avatar_url || currentUser?.user_metadata?.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(formattedName)}&background=006655&color=fff&size=128`;
 
   // Get active route name
   const isPropertiesActive = pathname.startsWith('/admin/properties');
