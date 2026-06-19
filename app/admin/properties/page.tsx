@@ -28,7 +28,6 @@ export default function AdminPropertiesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
-  const [lastDeletedProperty, setLastDeletedProperty] = useState<Property | null>(null);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   // Search & Filter
@@ -164,15 +163,6 @@ export default function AdminPropertiesPage() {
             </span>
             <span className="text-sm font-medium">{toastMessage.text}</span>
           </div>
-          {lastDeletedProperty && toastMessage.text.includes('deleted') && (
-            <button 
-              onClick={handleUndoDelete}
-              className="px-2.5 py-1 text-xs font-bold bg-mosque text-white rounded-lg hover:bg-[#004d40] transition-all cursor-pointer shadow-sm ml-2 flex items-center gap-1"
-            >
-              <span className="material-icons text-xs">undo</span>
-              Deshacer
-            </button>
-          )}
         </div>
       )}
 

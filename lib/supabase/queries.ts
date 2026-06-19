@@ -50,11 +50,25 @@ export async function getNewProperties(
   let query = supabase
     .from('properties')
     .select('*', { count: 'exact' })
-    .eq('is_featured', false)
     .eq('is_active', true);
 
+  const hasActiveFilters = !!(
+    filters.query ||
+    (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') ||
+    filters.minPrice ||
+    filters.maxPrice ||
+    filters.beds ||
+    filters.baths ||
+    (filters.status && filters.status !== 'All')
+  );
+
+  if (!hasActiveFilters) {
+    query = query.eq('is_featured', false);
+  }
+
   if (filters.query) {
-    query = query.or(`location.ilike.%${filters.query}%,title.ilike.%${filters.query}%`);
+    const cleanQuery = filters.query.trim().replace(/,/g, '\\,');
+    query = query.or(`location.ilike.*${cleanQuery}*,title.ilike.*${cleanQuery}*`);
   }
 
   if (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') {

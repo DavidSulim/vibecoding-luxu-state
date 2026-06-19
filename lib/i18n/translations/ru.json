@@ -10,7 +10,7 @@
   "hero": {
     "findSanctuary": "Найдите свое {sanctuary}",
     "sanctuary": "убежище",
-    "searchPlaceholder": "Поиск по городу, району или адресу...",
+    "searchPlaceholder": "Поиск по названию, городу или адресу...",
     "searchButton": "Найти"
   },
   "propertyTypes": {

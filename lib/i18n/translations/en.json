@@ -10,7 +10,7 @@
   "hero": {
     "findSanctuary": "Find your {sanctuary}",
     "sanctuary": "sanctuary",
-    "searchPlaceholder": "Search by city, neighborhood, or address...",
+    "searchPlaceholder": "Search by title, city, or address...",
     "searchButton": "Search"
   },
   "propertyTypes": {
