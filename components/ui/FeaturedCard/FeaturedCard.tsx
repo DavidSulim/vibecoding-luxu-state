@@ -3,9 +3,13 @@
 import Link from 'next/link';
 import { Property } from '@/lib/supabase/types';
 import { useLanguage } from '@/lib/i18n/context';
+import { useFavorites } from '@/lib/favorites/context';
 
 export default function FeaturedCard({ property }: { property: Property }) {
   const { t } = useLanguage();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  
+  const saved = isFavorite(property.id);
 
   return (
     <Link href={`/properties/${property.slug}`} className="block h-full">
@@ -45,8 +49,17 @@ export default function FeaturedCard({ property }: { property: Property }) {
           </div>
 
           {/* Wishlist button */}
-          <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all" onClick={(e) => e.preventDefault()}>
-            <span className="material-icons text-xl">favorite_border</span>
+          <button 
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all z-10" 
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleFavorite(property.id);
+            }}
+          >
+            <span className={`material-icons text-xl ${saved ? 'text-rose-500' : ''}`}>
+              {saved ? 'favorite' : 'favorite_border'}
+            </span>
           </button>
 
           <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>

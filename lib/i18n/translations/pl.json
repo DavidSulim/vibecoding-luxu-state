@@ -104,5 +104,11 @@
     "Exclusive": "Ekskluzywne",
     "New Arrival": "Nowość",
     "Featured": "Polecane"
+  },
+  "savedHomesPage": {
+    "title": "Zapisane Domy",
+    "emptyStateTitle": "Brak zapisanych domów",
+    "emptyStateSubtitle": "Przeglądaj nasze nieruchomości i kliknij ikonę serca, aby zapisać swoje ulubione tutaj.",
+    "exploreButton": "Przeglądaj nieruchomości"
   }
 }

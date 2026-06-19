@@ -3,9 +3,13 @@
 import Link from 'next/link';
 import { Property } from '@/lib/supabase/types';
 import { useLanguage } from '@/lib/i18n/context';
+import { useFavorites } from '@/lib/favorites/context';
 
 export default function PropertyCard({ property }: { property: Property }) {
   const { t } = useLanguage();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  
+  const saved = isFavorite(property.id);
 
   return (
     <Link href={`/properties/${property.slug}`} className="block h-full">
@@ -16,8 +20,17 @@ export default function PropertyCard({ property }: { property: Property }) {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
             src={property.images?.[0] || ''} 
           />
-          <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark" onClick={(e) => e.preventDefault()}>
-            <span className="material-icons text-lg">favorite_border</span>
+          <button 
+            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark flex items-center justify-center z-10" 
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleFavorite(property.id);
+            }}
+          >
+            <span className={`material-icons text-lg ${saved ? 'text-rose-500' : ''}`}>
+              {saved ? 'favorite' : 'favorite_border'}
+            </span>
           </button>
           <div className={`absolute bottom-3 left-3 ${property.status === 'FOR RENT' ? 'bg-mosque/90' : 'bg-nordic-dark/90'} text-white text-xs font-bold px-2 py-1 rounded`}>
             {t(`status.${property.status}`)}

@@ -1,10 +1,35 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { getTranslationsServer } from '@/lib/i18n/server';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useLanguage } from '@/lib/i18n/context';
 import LanguageSelector from './LanguageSelector';
 import UserMenu from './UserMenu';
 
-export default async function Navbar() {
-  const { t } = await getTranslationsServer();
+export default function Navbar() {
+  const { t } = useLanguage();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const currentStatus = searchParams.get('status');
+
+  // Determine active status for nav links
+  const isBuyActive = pathname === '/' && currentStatus === 'Buy';
+  const isRentActive = pathname === '/' && currentStatus === 'Rent';
+  const isSellActive = pathname === '/admin/properties/new';
+  const isSavedActive = pathname === '/saved-homes';
+
+  const getLinkClass = (isActive: boolean) =>
+    isActive
+      ? "text-mosque font-medium text-sm border-b-2 border-mosque px-1 py-1"
+      : "text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all";
+
+  const getMobileLinkClass = (isActive: boolean) =>
+    isActive
+      ? "block px-3 py-2 rounded-md text-base font-medium text-mosque bg-mosque/10"
+      : "block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5";
 
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
@@ -16,12 +41,22 @@ export default async function Navbar() {
             </div>
             <span className="text-xl font-semibold tracking-tight text-nordic-dark">LuxeEstate</span>
           </Link>
+          
           <div className="hidden md:flex items-center space-x-8">
-            <a className="text-mosque font-medium text-sm border-b-2 border-mosque px-1 py-1" href="#">{t('navbar.buy')}</a>
-            <a className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all" href="#">{t('navbar.rent')}</a>
-            <a className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all" href="#">{t('navbar.sell')}</a>
-            <a className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all" href="#">{t('navbar.savedHomes')}</a>
+            <Link className={getLinkClass(isBuyActive)} href="/?status=Buy">
+              {t('navbar.buy')}
+            </Link>
+            <Link className={getLinkClass(isRentActive)} href="/?status=Rent">
+              {t('navbar.rent')}
+            </Link>
+            <Link className={getLinkClass(isSellActive)} href="/admin/properties/new">
+              {t('navbar.sell')}
+            </Link>
+            <Link className={getLinkClass(isSavedActive)} href="/saved-homes">
+              {t('navbar.savedHomes')}
+            </Link>
           </div>
+
           <div className="flex items-center space-x-6">
             <button className="text-nordic-dark hover:text-mosque transition-colors">
               <span className="material-icons">search</span>
@@ -34,18 +69,54 @@ export default async function Navbar() {
             <LanguageSelector />
 
             <UserMenu />
+
+            {/* Mobile menu button */}
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden flex items-center text-nordic-dark hover:text-mosque transition-colors focus:outline-none cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              <span className="material-icons text-2xl">
+                {isMobileMenuOpen ? 'close' : 'menu'}
+              </span>
+            </button>
           </div>
         </div>
       </div>
-      <div className="md:hidden border-t border-nordic-dark/5 bg-background-light overflow-hidden h-0 transition-all duration-300">
+
+      {/* Mobile Menu */}
+      <div className={`md:hidden border-t border-nordic-dark/5 bg-background-light overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'h-auto py-2' : 'h-0'}`}>
         <div className="px-4 py-2 space-y-1">
-          <a className="block px-3 py-2 rounded-md text-base font-medium text-mosque bg-mosque/10" href="#">{t('navbar.buy')}</a>
-          <a className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5" href="#">{t('navbar.rent')}</a>
-          <a className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5" href="#">{t('navbar.sell')}</a>
-          <a className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5" href="#">{t('navbar.savedHomes')}</a>
+          <Link 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={getMobileLinkClass(isBuyActive)} 
+            href="/?status=Buy"
+          >
+            {t('navbar.buy')}
+          </Link>
+          <Link 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={getMobileLinkClass(isRentActive)} 
+            href="/?status=Rent"
+          >
+            {t('navbar.rent')}
+          </Link>
+          <Link 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={getMobileLinkClass(isSellActive)} 
+            href="/admin/properties/new"
+          >
+            {t('navbar.sell')}
+          </Link>
+          <Link 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={getMobileLinkClass(isSavedActive)} 
+            href="/saved-homes"
+          >
+            {t('navbar.savedHomes')}
+          </Link>
         </div>
       </div>
     </nav>
   );
 }
-

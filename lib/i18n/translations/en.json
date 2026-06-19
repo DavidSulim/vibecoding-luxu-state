@@ -104,5 +104,11 @@
     "Exclusive": "Exclusive",
     "New Arrival": "New Arrival",
     "Featured": "Featured"
+  },
+  "savedHomesPage": {
+    "title": "Saved Homes",
+    "emptyStateTitle": "No Saved Homes Yet",
+    "emptyStateSubtitle": "Explore our properties and click the heart icon to save your favorites here.",
+    "exploreButton": "Explore Properties"
   }
 }

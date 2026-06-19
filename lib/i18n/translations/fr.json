@@ -104,5 +104,11 @@
     "Exclusive": "Exclusif",
     "New Arrival": "Nouveauté",
     "Featured": "En Vedette"
+  },
+  "savedHomesPage": {
+    "title": "Maisons Enregistrées",
+    "emptyStateTitle": "Aucune maison enregistrée",
+    "emptyStateSubtitle": "Explorez nos propriétés et cliquez sur l'icône de cœur pour enregistrer vos favoris ici.",
+    "exploreButton": "Explorer les propriétés"
   }
 }
